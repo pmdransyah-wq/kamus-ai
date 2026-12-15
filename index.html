@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kamus AI</title>
+<meta name="claude:search" content="Aplikasi kamus dan penerjemah untuk HP. Terjemah kalimat dengan AI ke bahasa asing dan bahasa daerah, terjemah foto dengan deteksi bahasa otomatis, suara ke teks, dan hafalan kata Inggris bergambar dengan suara untuk anak TK dan SD. Mirip Google Translate.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6366f1">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--bg:#f3f4fb;--card:#fff;--tx:#1b1f2a;--mu:#6b7280;--pr:#6366f1;--pt:#fff;--bd:#e7e9f3;--sh:0 4px 16px #4f46e514;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1119;--card:#1b1f2c;--tx:#eef0f6;--mu:#9aa3b5;--pr:#818cf8;--pt:#0f1119;--bd:#2b3142;--sh:none}}
+:root[data-theme="dark"]{--bg:#0f1119;--card:#1b1f2c;--tx:#eef0f6;--mu:#9aa3b5;--pr:#818cf8;--pt:#0f1119;--bd:#2b3142;--sh:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:16px system-ui,sans-serif;display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto;padding:12px 14px 96px}
+section{display:none;animation:in .25s}section.on{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.hero{background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff;border-radius:24px;padding:16px 18px;margin-bottom:14px;box-shadow:0 8px 20px #6366f155}
+.hero h2{margin:0;font-size:22px}.hero p{margin:4px 0 0;opacity:.9;font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+select,textarea,button{font:inherit;color:var(--tx)}
+select{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;flex:1;min-width:0;font-weight:600}
+textarea{width:100%;border:0;background:transparent;resize:none;outline:0;min-height:96px;font-size:18px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.btn{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:0;border-radius:14px;padding:12px 18px;font-weight:700;box-shadow:0 4px 12px #6366f155}
+.ghost{background:transparent;border:1px solid var(--bd);border-radius:14px;padding:9px 12px}
+.sw{width:42px;height:42px;border-radius:50%;border:0;background:var(--pr);color:var(--pt);font-size:18px;flex:none}
+.out{white-space:pre-wrap;line-height:1.55;font-size:17px}.mu{color:var(--mu);font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.chip{border:1px solid var(--bd);background:var(--card);border-radius:22px;padding:8px 16px;white-space:nowrap;font-weight:600}
+.chip.on{background:var(--pr);color:var(--pt);border-color:var(--pr)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.w{border-radius:22px;padding:14px 8px;text-align:center;color:#1b1f2a;box-shadow:var(--sh);transition:transform .1s}.w:active{transform:scale(.95)}
+.w .e{font-size:58px;line-height:1.1}.w b{font-size:19px;display:block;margin-top:4px}.w .i{font-size:15px;font-weight:600}
+.w .r{font-size:13px;opacity:.75}.w .c{display:inline-block;margin-top:4px;font-size:12px;background:#fff9;border-radius:10px;padding:2px 8px}
+nav{position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-around;align-items:flex-end;background:var(--card);border:1px solid var(--bd);border-radius:28px;padding:6px 0;box-shadow:0 8px 24px #0003}
+nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mu);gap:2px;min-width:76px;font-weight:600}
+nav button span{font-size:24px}nav button.on{color:var(--pr)}
+nav .cam span{background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin-top:-30px;box-shadow:0 6px 16px #ec489988;font-size:28px;border:4px solid var(--bg)}
+img.pv{max-width:100%;border-radius:16px;margin-bottom:10px}
+.det{display:inline-block;background:#10b98122;color:#059669;border-radius:12px;padding:4px 10px;font-weight:700;font-size:14px;margin-bottom:8px}
+.gear{position:absolute;right:12px;top:12px;background:#fff3;border:0;border-radius:50%;width:40px;height:40px;font-size:20px;color:#fff}
+.toast{display:none;position:fixed;left:16px;right:16px;bottom:calc(100px + env(safe-area-inset-bottom,0px));background:#111d;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;z-index:9}
+</style>
+</head>
+<body>
+<main>
+<section id="s-tr" class="on">
+ <div class="hero" style="position:relative"><button class="gear" onclick="go('s-st')">⚙️</button><h2>🌐 Kamus AI</h2><p>Terjemah kata & kalimat, termasuk bahasa daerah</p><p id="kb" onclick="document.getElementById('kc').scrollIntoView({behavior:'smooth'})" style="font-weight:700"></p></div>
+ <div class="row"><select id="from"></select><button class="sw" id="swap">⇄</button><select id="to"></select></div>
+ <div class="card"><textarea id="q" placeholder="Ketik kata atau kalimat…"></textarea>
+  <div class="row" style="margin:0"><button class="ghost" id="mic">🎤 Suara</button><button class="ghost" id="clr">✖</button><button class="btn" id="go" style="margin-left:auto">Terjemahkan</button></div></div>
+ <div class="card"><div class="mu" id="stat">Hasil terjemahan</div><div class="out" id="res">—</div>
+  <div class="row" style="margin:10px 0 0"><button class="ghost" id="say">🔊 Dengar</button><button class="ghost" id="cp">📋 Salin</button></div></div>
+ <div class="mu" style="margin:6px 4px">Riwayat</div><div id="hist"></div>
+ <div class="card" id="kc"><div class="mu">⚙️ Kunci AI Gemini (gratis di aistudio.google.com/apikey). Cukup diisi sekali di APK.</div><div class="row" style="margin:8px 0 0"><input id="gk" type="password" placeholder="Tempel kunci API" style="flex:1;min-width:0;border:1px solid var(--bd);border-radius:12px;padding:10px;background:transparent;color:var(--tx)"><button class="ghost" id="gks">Simpan</button></div></div>
+</section>
+<section id="s-st">
+ <div class="hero"><h2>⚙️ Pengaturan & Unduhan</h2><p>Kamus offline, suara, dan diagnosis</p></div>
+ <div class="card"><b>📥 Kamus offline (ML Kit)</b><div class="mu">Unduh sekali (±30 MB per bahasa, perlu internet). Setelah itu terjemahan kata, kalimat, dan foto jalan tanpa internet.</div><div id="mdl"></div></div>
+ <div class="card"><b>🔊 Suara</b><div class="mu">Memakai mesin suara Android. Jika diam, pasang data suara Indonesia dan Inggris.</div><div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="ghost" id="t1">Uji Indonesia</button><button class="ghost" id="t2">Uji Inggris</button><button class="ghost" id="t3">Pasang data suara</button><button class="ghost" id="t4">Cek mesin suara</button></div></div>
+ <div class="card"><b>🩺 Diagnosis</b><div class="mu out" id="dg" style="font-size:13px"></div></div>
+</section>
+<section id="s-ca">
+ <div class="hero"><h2>📷 Terjemah Foto</h2><p>Bahasa pada foto dideteksi otomatis</p></div>
+ <div class="row"><span class="mu">Terjemahkan ke</span><select id="cto"></select></div>
+ <input type="file" id="file" accept="image/*" capture="environment" hidden>
+ <button class="btn" id="shot" style="width:100%">📸 Ambil foto / pilih gambar</button>
+ <div style="margin-top:12px"><img id="pv" class="pv" hidden alt="Foto"><div class="card"><div id="det"></div><div class="out" id="cres">Hasil teks dan terjemahan foto muncul di sini.</div><div class="row" style="margin:10px 0 0" id="csay" hidden><button class="ghost" id="cplay">🔊 Dengar terjemahan</button></div></div></div>
+</section>
+<section id="s-ha">
+ <div class="hero"><h2>🧸 Hafalan Kata</h2><p>Ketuk kartu: suara Indonesia dulu, lalu Inggris</p></div>
+ <div class="chips" id="cats"></div><div class="grid" id="words"></div>
+ <div class="card" style="margin-top:14px"><div class="mu">🎯 Kuis: tebak gambar</div><div id="quiz"></div></div>
+</section>
+</main>
+<div id="tt" class="toast"></div>
+<nav>
+ <button data-t="s-ha"><span>🧸</span>Hafalan</button>
+ <button data-t="s-ca" class="cam"><span>📷</span>Foto</button>
+ <button data-t="s-tr" class="on"><span>🌐</span>Terjemah</button>
+</nav>
+<script>
+var KEY="",MODEL="gemini-flash-latest";
+var $=function(i){return document.getElementById(i)};
+var LANG=[["id","Indonesia","id-ID"],["en","Inggris","en-US"],["ar","Arab","ar-SA"],["zh","Mandarin","zh-CN"],["ja","Jepang","ja-JP"],["ko","Korea","ko-KR"],["es","Spanyol","es-ES"],["fr","Prancis","fr-FR"],["de","Jerman","de-DE"],["jv","Jawa","id-ID"],["su","Sunda","id-ID"],["min","Minangkabau","id-ID"],["bat","Batak","id-ID"],["bug","Bugis","id-ID"],["bjn","Banjar","id-ID"],["ban","Bali","id-ID"],["mad","Madura","id-ID"],["bet","Betawi","id-ID"]];
+var DICT={rumah:"house",makan:"eat",minum:"drink",air:"water",buku:"book",kucing:"cat",anjing:"dog",ibu:"mother",ayah:"father",sekolah:"school",pagi:"morning",malam:"night",kasih:"love",apa:"what",siapa:"who",besar:"big",kecil:"small",baik:"good",nasi:"rice",mobil:"car",sepeda:"bicycle",teman:"friend",saya:"I",kamu:"you",hari:"day",matahari:"sun",bulan:"moon"};
+var RD={};for(var k in DICT)RD[DICT[k]]=k;
+// [gambar, Inggris, cara baca, Indonesia, warna id, warna en, suara id, suara en]
+var WORDS={"Hewan":[["🐱","Cat","két","Kucing","oranye","orange","meong","meow"],["🐶","Dog","dog","Anjing","cokelat","brown","guk guk","woof"],["🐮","Cow","kau","Sapi","hitam putih","black and white","mooo","moo"],["🐔","Chicken","cik-en","Ayam","kuning","yellow","kukuruyuk","cock-a-doodle-doo"],["🐸","Frog","frog","Katak","hijau","green","kwek kwek","ribbit"],["🐑","Sheep","syip","Domba","putih","white","mbek","baa"],["🐴","Horse","hors","Kuda","cokelat","brown","ihihih","neigh"],["🦆","Duck","dak","Bebek","kuning","yellow","kwek kwek","quack"]],
+"Buah":[["🍎","Apple","ép-el","Apel","merah","red"],["🍌","Banana","be-nä-na","Pisang","kuning","yellow"],["🍊","Orange","or-inj","Jeruk","oranye","orange"],["🍇","Grapes","gréps","Anggur","ungu","purple"],["🍓","Strawberry","stro-bé-ri","Stroberi","merah","red"],["🍉","Watermelon","wo-ter-mé-lon","Semangka","hijau","green"]],
+"Warna":[["🔴","Red","red","Merah","merah","red"],["🔵","Blue","blu","Biru","biru","blue"],["🟢","Green","grin","Hijau","hijau","green"],["🟡","Yellow","yé-lo","Kuning","kuning","yellow"],["🟣","Purple","pör-pel","Ungu","ungu","purple"],["⚫","Black","blék","Hitam","hitam","black"]],
+"Sayur":[["🥕","Carrot","kér-et","Wortel","oranye","orange"],["🍅","Tomato","to-mé-to","Tomat","merah","red"],["🌽","Corn","korn","Jagung","kuning","yellow"],["🥦","Broccoli","brok-o-li","Brokoli","hijau","green"],["🍆","Eggplant","ég-plént","Terong","ungu","purple"],["🥔","Potato","po-té-to","Kentang","cokelat","brown"]],
+"Tubuh":[["👁️","Eye","ai","Mata","",""],["👂","Ear","ir","Telinga","",""],["👃","Nose","nos","Hidung","",""],["👄","Mouth","maus","Mulut","",""],["✋","Hand","hénd","Tangan","",""],["🦶","Foot","fut","Kaki","",""]],
+"Angka":[["1️⃣","One","wan","Satu","",""],["2️⃣","Two","tu","Dua","",""],["3️⃣","Three","thri","Tiga","",""],["4️⃣","Four","for","Empat","",""],["5️⃣","Five","faiv","Lima","",""],["6️⃣","Six","siks","Enam","",""]],
+"Benda":[["📚","Book","buk","Buku","cokelat","brown"],["🚗","Car","kar","Mobil","merah","red"],["🏠","House","haus","Rumah","putih","white"],["⚽","Ball","bol","Bola","hitam putih","black and white"],["🌞","Sun","san","Matahari","kuning","yellow"],["🌙","Moon","mun","Bulan","kuning","yellow"]]};
+var BG=["#fde68a","#fbcfe8","#bbf7d0","#bfdbfe","#ddd6fe","#fed7aa"];
+function webSay(a,j,id){try{speechSynthesis.cancel();(function n(){if(id!==spk||j>=a.length)return;var u=new SpeechSynthesisUtterance(a[j][0]);u.lang=a[j][1];u.rate=.8;j++;u.onend=n;speechSynthesis.speak(u)})()}catch(e){}}
+var spk=0;
+async function seq(a){var id=++spk,T=P("TextToSpeech");
+ if(T){try{await T.stop()}catch(e){}
+  for(var i=0;i<a.length;i++){if(id!==spk)return;try{await T.speak({text:a[i][0],lang:a[i][1],rate:.85,pitch:1,volume:1})}catch(e){webSay(a,i,id);toast("Mesin suara Android belum siap ("+(e&&e.message||e)+"). Buka ⚙️ lalu Pasang data suara.");return}}return}
+ try{speechSynthesis.cancel();var j=0;(function n(){if(id!==spk||j>=a.length)return;var u=new SpeechSynthesisUtterance(a[j][0]);u.lang=a[j][1];u.rate=.8;j++;u.onend=n;speechSynthesis.speak(u)})()}catch(e){toast("Suara tidak tersedia")}}
+var voice=function(t,l){seq([[t,l]])};
+var lc=function(c){return LANG.filter(function(x){return x[0]==c})[0]};
+var ls=function(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null};
+LANG.forEach(function(l){["from","to","cto"].forEach(function(id){var o=document.createElement("option");o.value=l[0];o.textContent=l[1];$(id).appendChild(o)})});
+$("from").value="id";$("to").value="en";$("cto").value="id";
+function go(t){document.querySelectorAll("nav button,section").forEach(function(e){e.classList.remove("on")});$(t).classList.add("on");document.querySelectorAll("nav button").forEach(function(b){if(b.dataset.t===t)b.classList.add("on")});if(t==="s-st")stRefresh();document.querySelector("main").scrollTop=0}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){go(b.dataset.t)}});
+$("swap").onclick=function(){var a=$("from").value;$("from").value=$("to").value;$("to").value=a;if($("res").textContent!=="—")$("q").value=$("res").textContent};
+$("clr").onclick=function(){$("q").value="";$("res").textContent="—"};
+$("say").onclick=function(){voice($("res").textContent,lc($("to").value)[2])};
+$("cp").onclick=function(){try{navigator.clipboard.writeText($("res").textContent)}catch(e){}};
+var hist=ls("hist")||[];
+function drawHist(){var h=$("hist");h.innerHTML="";hist.slice(0,15).forEach(function(x){var d=document.createElement("div");d.className="card";d.style.padding="10px 14px";d.textContent=x[0]+" → "+x[1];d.onclick=function(){$("q").value=x[0];$("res").textContent=x[1]};h.appendChild(d)})}
+drawHist();
+$("gks").onclick=function(){ls("gkey",$("gk").value.trim());$("gk").value="";$("gks").textContent="✔ Tersimpan";kb()};
+var sample=null;
+try{claude.use("sample").then(function(s){sample=s}).catch(function(){})}catch(e){}
+async function ai(prompt,img){
+ if(sample){var o={cache:false};if(img)o.images=[img];return(await sample(prompt,o)).text.trim()}
+ var k=KEY||ls("gkey");if(!k)throw "NOKEY";
+ var parts=[{text:prompt}];if(img){var b=await new Promise(function(ok){var fr=new FileReader();fr.onload=function(){ok(fr.result.split(",")[1])};fr.readAsDataURL(img)});parts.push({inline_data:{mime_type:img.type||"image/jpeg",data:b}})}
+ var r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+MODEL+":generateContent?key="+encodeURIComponent(k),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:parts}]})});if(!r.ok){var er="";try{er=(await r.json()).error.message}catch(e){}throw "HTTP "+r.status+": "+er}var j=await r.json();return j.candidates[0].content.parts.map(function(p){return p.text||""}).join("").trim()}
+function toast(m){var t=$("tt");t.textContent=m;t.style.display="block";clearTimeout(window.tti);window.tti=setTimeout(function(){t.style.display="none"},5000)}
+function why(e){var m=String(e&&e.message||e);if(m==="NOKEY")return"Kunci AI Gemini belum diisi. Isi di kartu Kunci AI pada halaman Terjemah.";if(m.indexOf("HTTP 400")==0||m.indexOf("HTTP 403")==0)return"Kunci AI ditolak ("+m+"). Periksa kunci Gemini Anda.";if(m.indexOf("HTTP")==0)return"AI error: "+m;return"Tidak bisa terhubung ke AI ("+m+"). Periksa internet."}
+function kb(){var k=KEY||ls("gkey");$("kb").textContent=(k||sample)?"":"⚠️ Kunci AI belum diisi. Ketuk di sini."}
+var ML={err:""};
+async function mlk(t,f,to){ML.err="";var T=P("Translation");
+ if(!T){ML.err="plugin terjemah HP tidak aktif";return null}
+ if(MLK.indexOf(f)<0||MLK.indexOf(to)<0){ML.err="bahasa ini belum didukung offline";return null}
+ async function run(){return(await T.translate({text:t,sourceLanguage:f,targetLanguage:to})).text}
+ try{return await run()}catch(e1){try{await T.downloadModel({language:f});await T.downloadModel({language:to});return await run()}catch(e2){ML.err="model bahasa belum diunduh (buka ⚙️ lalu Unduh)";return null}}}
+async function stRefresh(){
+ var T=P("Translation"),got=[],m=$("mdl");m.innerHTML="";
+ if(T){try{var d=await T.getDownloadedModels();got=d.languages||d.models||[]}catch(e){}}else m.textContent="Versi web memakai AI Gemini (butuh internet dan kunci AI). Kamus offline ML Kit hanya ada di versi APK.";
+ if(T)MLK.forEach(function(c){var row=document.createElement("div");row.className="row";row.style.marginTop="8px";
+  var has=got.indexOf(c)>-1,n=document.createElement("span");n.style.flex="1";n.textContent=lc(c)[1];
+  var b=document.createElement("button");b.className="ghost";b.textContent=has?"🗑 Hapus":"⬇ Unduh";
+  b.onclick=async function(){b.textContent="Memproses…";try{has?await T.deleteDownloadedModel({language:c}):await T.downloadModel({language:c})}catch(e){toast("Gagal: "+(e&&e.message||e)+". Periksa internet.")}stRefresh()};
+  row.appendChild(n);row.appendChild(b);m.appendChild(row)});
+ var C=window.Capacitor,nat=C&&C.isNativePlatform&&C.isNativePlatform(),L=["Aplikasi APK: "+(nat?"ya":"tidak (versi web)"),"Kunci AI: "+((KEY||ls("gkey")||sample)?"terisi":"BELUM diisi")];
+ ["Translation","TextRecognition","Filesystem","SpeechRecognition","TextToSpeech"].forEach(function(n){L.push(n+": "+(P(n)?"aktif":"tidak aktif"))});
+ var H=(C&&C.PluginHeaders||[]).map(function(h){return h.name}).join(", ");L.push("Plugin terpasang di APK: "+(H||"(tidak terbaca)"));
+ $("dg").textContent=L.join("\n")}
+$("t1").onclick=function(){seq([["Halo, ini suara bahasa Indonesia","id-ID"]])};
+$("t2").onclick=function(){seq([["Hello, this is the English voice","en-US"]])};
+$("t3").onclick=async function(){try{await P("TextToSpeech").openInstall()}catch(e){try{window.open("https://play.google.com/store/apps/details?id=com.google.android.tts","_blank")}catch(e2){}toast("Pasang atau perbarui Layanan Ucapan oleh Google, lalu pilih sebagai mesin utama di Pengaturan Android: Bahasa, Keluaran text-to-speech.")}};
+$("t4").onclick=async function(){var T=P("TextToSpeech");try{var l=(await T.getSupportedLanguages()).languages||[];$("dg").textContent="Mesin suara aktif. Jumlah bahasa: "+l.length+". Indonesia: "+(l.some(function(x){return /^id/i.test(x)})?"ada":"TIDAK ada")+". Inggris: "+(l.some(function(x){return /^en/i.test(x)})?"ada":"TIDAK ada")}catch(e){$("dg").textContent="Mesin suara belum siap: "+(e&&e.message||e)}};
+function offline(t,f,to){var w=t.trim().toLowerCase();if(f==="id"&&to==="en")return DICT[w]||null;if(f==="en"&&to==="id")return RD[w]||null;return null}
+$("go").onclick=async function(){
+ var t=$("q").value.trim();if(!t)return;var f=$("from").value,to=$("to").value,o=offline(t,f,to);
+ if(o){show(t,o,"Dari kamus mini");return}
+ $("stat").textContent="Menerjemahkan…";var m=await mlk(t,f,to);if(m){show(t,m,"⚡ Offline, ML Kit");return}
+ $("stat").textContent="AI menerjemahkan…";
+ try{show(t,await ai("Terjemahkan teks berikut dari "+lc(f)[1]+" ke "+lc(to)[1]+". Jika kata tunggal, beri arti utama dan 1 contoh kalimat singkat. Jawab hanya hasilnya, tanpa penjelasan lain.\n\nTeks:\n"+t),"Terjemahan AI")}
+ catch(e){$("stat").textContent="Gagal";$("res").textContent=why(e)+(ML.err?"\n\n(Offline: "+ML.err+")":"")}
+};
+function show(t,r,s){$("stat").textContent=s;$("res").textContent=r;hist.unshift([t,r]);hist=hist.slice(0,30);ls("hist",hist);drawHist()}
+var micOn=false;
+$("mic").onclick=async function(){
+ var d=null;try{d=await claude.use("dictation")}catch(e){}
+ if(d){d.onFinal(function(x){$("q").value+=($("q").value?" ":"")+x.text});d.onState(function(s){$("mic").textContent=s.state==="listening"?"⏹ Berhenti":"🎤 Suara"});try{micOn?await d.stop():await d.start();micOn=!micOn}catch(e){}return}
+ var N=P("SpeechRecognition");
+ if(N){try{await N.requestPermissions();var m=await N.start({language:lc($("from").value)[2],maxResults:1,popup:true});if(m.matches&&m.matches[0])$("q").value+=($("q").value?" ":"")+m.matches[0]}catch(e){toast("Suara ke teks gagal: "+(e&&e.message||e))}return}
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert("Suara ke teks belum tersedia di perangkat ini.");return}
+ var r=new SR();r.lang=lc($("from").value)[2];r.onresult=function(e){$("q").value+=($("q").value?" ":"")+e.results[0][0].transcript};r.start()
+};
+var MLK=["id","en","ar","zh","ja","ko","es","fr","de"];
+var PL={};
+function P(n){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return null;if(PL[n])return PL[n];var p=null;
+ try{if(C.Plugins&&C.Plugins[n])p=C.Plugins[n]}catch(e){}
+ if(!p){try{if(C.registerPlugin)p=C.registerPlugin(n)}catch(e){}}
+ if(!p){try{if((C.PluginHeaders||[]).some(function(h){return h.name===n})&&C.nativePromise)p=new Proxy({},{get:function(_,m){if(m==="then")return undefined;return function(o){return C.nativePromise(n,m,o||{})}}})}catch(e){}}
+ if(p)PL[n]=p;return p}
+function detect(t){
+ if(/[\uAC00-\uD7AF]/.test(t))return"ko";if(/[\u3040-\u30FF]/.test(t))return"ja";if(/[\u4E00-\u9FFF]/.test(t))return"zh";if(/[\u0600-\u06FF]/.test(t))return"ar";
+ var W={id:"yang dan di ini itu dengan untuk tidak dari ke pada adalah saya",en:"the and is of to in that for with this are you",es:"el la los las de que y en un una es por con",fr:"le la les de des et est un une que pour dans",de:"der die das und ist nicht ein eine mit von zu"};
+ var w=" "+t.toLowerCase().replace(/[^a-zà-ÿ ]+/g," ")+" ",best="en",bs=0;
+ for(var l in W){var s=0;W[l].split(" ").forEach(function(x){if(w.indexOf(" "+x+" ")>-1)s++});if(s>bs){bs=s;best=l}}
+ return best}
+async function ocr(f){
+ var b=await new Promise(function(ok){var r=new FileReader();r.onload=function(){ok(r.result.split(",")[1])};r.readAsDataURL(f)});
+ var w=await P("Filesystem").writeFile({path:"scan.jpg",data:b,directory:"CACHE"}),best="";
+ for(var s of["LATIN","CHINESE","JAPANESE","KOREAN"]){
+  try{var o=await P("TextRecognition").processImage({path:w.uri,script:s});if(o.text&&o.text.length>best.length)best=o.text}catch(e){window.ocrErr=String(e&&e.message||e)}
+  if(s==="LATIN"&&/[A-Za-z\u00C0-\u00FF]{3}/.test(best))break}
+ return best.trim()}
+async function hybrid(f){
+ if(!P("TextRecognition")||!P("Filesystem"))return false;
+ window.ocrErr="";window.aiErr="";var txt=await ocr(f).catch(function(e){window.ocrErr=String(e&&e.message||e);return""});if(!txt)return false;
+ var src=detect(txt),to=$("cto").value,b=document.createElement("span");b.className="det";b.textContent="🔎 Terdeteksi: "+lc(src)[1];$("det").appendChild(b);
+ var out=null,mode="";
+ if(src===to){out=txt;mode="bahasa sama"}
+ else if(MLK.indexOf(to)>-1&&P("Translation")){try{var T=P("Translation");await T.downloadModel({language:src});await T.downloadModel({language:to});out=(await T.translate({text:txt,sourceLanguage:src,targetLanguage:to})).text;mode="⚡ Offline, ML Kit"}catch(e){}}
+ if(out===null){try{out=await ai("Terjemahkan teks berikut dari "+lc(src)[1]+" ke "+lc(to)[1]+". Jawab hanya hasil terjemahannya.\n\nTeks:\n"+txt);mode="🤖 AI"}catch(e){window.aiErr=why(e)}}
+ if(out===null){$("cres").textContent="Teks terbaca:\n"+txt+"\n\nTerjemahan ke "+lc(to)[1]+" gagal. "+(window.aiErr||"")+(MLK.indexOf(to)>-1?" Atau unduh model bahasa di Pengaturan lalu coba lagi.":"");return true}
+ $("cres").textContent="Teks asli:\n"+txt+"\n\nTerjemahan ("+mode+"):\n"+out;window.lastTr=out;$("csay").hidden=false;return true}
+$("shot").onclick=function(){$("file").click()};
+$("file").onchange=async function(){
+ var f=this.files[0];if(!f)return;var p=$("pv");p.src=URL.createObjectURL(f);p.hidden=false;$("det").innerHTML="";$("csay").hidden=true;$("cres").textContent="Membaca foto & mendeteksi bahasa…";
+ if(await hybrid(f))return;
+ try{var t=await ai("Baca semua teks pada gambar ini. Deteksi bahasanya secara otomatis, lalu terjemahkan ke "+lc($("cto").value)[1]+". Gunakan format persis:\nBahasa terdeteksi: <nama bahasa>\n\nTeks asli:\n<teks>\n\nTerjemahan:\n<terjemahan>",f);
+  var m=t.match(/Bahasa terdeteksi:\s*(.+)/i);if(m){var b=document.createElement("span");b.className="det";b.textContent="🔎 Terdeteksi: "+m[1].trim();$("det").appendChild(b)}
+  $("cres").textContent=t.replace(/Bahasa terdeteksi:.*\n*/i,"");
+  var tr=t.split(/Terjemahan:\s*/i)[1];if(tr){window.lastTr=tr;$("csay").hidden=false}}
+ catch(e){$("cres").textContent=why(e)+(window.ocrErr?"\n\n(Baca teks di HP gagal: "+window.ocrErr+")":"")}
+};
+$("cplay").onclick=function(){voice(window.lastTr||"",lc($("cto").value)[2])};
+var cat="Hewan";
+function drawCats(){var c=$("cats");c.innerHTML="";Object.keys(WORDS).forEach(function(k){var b=document.createElement("button");b.className="chip"+(k===cat?" on":"");b.textContent=k;b.onclick=function(){cat=k;drawCats();drawWords();quiz()};c.appendChild(b)})}
+function drawWords(){var g=$("words");g.innerHTML="";WORDS[cat].forEach(function(w,n){var d=document.createElement("div");d.className="w";d.style.background=BG[n%6];
+ d.innerHTML='<div class="e">'+w[0]+'</div><div class="i">'+w[3]+'</div><b>'+w[1]+'</b><div class="r">dibaca: '+w[2]+'</div>'+(w[4]?'<span class="c">🎨 '+w[4]+' · '+w[5]+'</span>':"")+(w[6]?'<div class="r">🔊 '+w[6]+' · '+w[7]+'</div>':"");
+ d.onclick=function(){var a=[[w[3],"id-ID"]];if(w[6])a.push([w[3]+" bersuara "+w[6],"id-ID"]);if(cat!=="Warna"&&w[4])a.push(["Warnanya "+w[4],"id-ID"]);
+  a.push([w[1],"en-US"]);if(w[7])a.push(["The "+w[1].toLowerCase()+" says "+w[7],"en-US"]);if(cat!=="Warna"&&w[4])a.push(["The color is "+w[5],"en-US"]);seq(a)};g.appendChild(d)})}
+function quiz(){var q=$("quiz");q.innerHTML="";var L=WORDS[cat],a=L[Math.floor(Math.random()*L.length)];
+ var e=document.createElement("div");e.style.cssText="font-size:70px;text-align:center";e.textContent=a[0];q.appendChild(e);
+ var o=L.slice().sort(function(){return Math.random()-.5}).slice(0,4);if(o.indexOf(a)<0)o[0]=a;o.sort(function(){return Math.random()-.5});
+ var r=document.createElement("div");r.className="chips";r.style.flexWrap="wrap";r.style.justifyContent="center";
+ o.forEach(function(w){var b=document.createElement("button");b.className="chip";b.textContent=w[3]+" / "+w[1];b.onclick=function(){if(w===a){b.classList.add("on");seq([[a[3],"id-ID"],[a[1],"en-US"]]);setTimeout(quiz,1800)}else{b.textContent="❌ "+w[1]}};r.appendChild(b)});q.appendChild(r)}
+drawCats();drawWords();quiz();kb();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>
